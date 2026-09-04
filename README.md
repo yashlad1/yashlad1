@@ -112,6 +112,22 @@ lines of ordinary rule code run every calculation, so no financial figure is eve
 unverifiable guess. 26K lines of Python, an eight stage pipeline, 17 tables, a
 28-endpoint API, 1,175 automated tests.
 
+#### MonoDETR + Depth Anything V2 — deep learning final project
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![CUDA](https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)
+
+Monocular 3D object detection: working out where a car is in 3D space from one ordinary
+camera image, no LiDAR. I paired a transformer detector with a depth foundation model and
+asked a narrow question. Does it matter *how* you fuse them, or only how good the depth is?
+
+It matters far more than the depth does. Across six fusion designs the same Depth Anything
+V2 maps produced KITTI moderate AP anywhere from 10.50 to 19.92. The best of them,
+depth-as-attention, reached **28.01 / 19.92 / 17.32** on easy/moderate/hard against a
+21.85 / 15.35 / 12.33 baseline, and beat the published MonoDETR result on hard.
+
+Trained and evaluated on Northeastern's remote Tesla GPU cluster.
+
 #### [pokercpp](https://github.com/yashlad1/pokercpp)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 

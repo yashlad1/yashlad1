@@ -21,118 +21,70 @@
 
 I build cloud infrastructure and try to make it hard to break.
 
-Most of what I ship is some mix of AWS, Terraform, Linux and Python, usually with a
-security angle. I like problems where the answer has to be provable rather than
-plausible, which is why my projects tend to end in a number: 2m33s to recover, 21
-components, 1,175 tests.
+Mostly AWS, Terraform, Linux, Python and Go, usually with a security angle. I like problems
+where the answer has to be provable rather than plausible, which is why my projects tend to
+end in a number.
 
-Finishing an MS in Computer Science at **Northeastern University** (Khoury College),
-Boston, graduating **December 2026**. Looking for cloud, platform and infrastructure
-engineering roles.
+Finishing an MS in Computer Science at **Northeastern University** (Khoury College), Boston,
+graduating **December 2026**. Looking for cloud, platform and infrastructure engineering roles.
 
 ---
 
-### Things I've built
+### Selected work
 
 #### [zero-trust-bastion-ssm](https://github.com/yashlad1/zero-trust-bastion-ssm)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Zero Trust](https://img.shields.io/badge/Zero%20Trust-C8202F?style=flat-square)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
 
-A cloud network with no doors. 21 components, no internet gateway, no public addresses,
-no SSH keys, so login credentials are removed as an attack surface instead of defended.
-Admins keep full access through AWS Systems Manager over four private endpoints, proven
-on live infrastructure. Five reusable Terraform modules, about 590 lines, enforcing
-encrypted disks, least privilege and full traffic logging.
+- A 21-component AWS network with no internet gateway, no public IPs and no SSH keys
+- Admins keep a full shell through Systems Manager over four private VPC endpoints, proven on live infrastructure
+- Five Terraform modules, ~590 lines, enforcing encrypted disks, least privilege and full flow logging
 
 #### [self-healing-asg](https://github.com/yashlad1/self-healing-asg)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
 
-A web platform that repairs itself across two availability zones. Failed servers are
-detected, pulled from service and replaced with nobody involved. I tested it by
-destroying a live server: full capacity back in **2m33s**, replacement serving real
-traffic at **3m28s**, zero downtime and zero failed requests. Five modules, 20 AWS
-resources, 2 to 6 instance autoscaling, rolling releases.
+- Multi-AZ Auto Scaling Group behind an ALB, 2 to 6 instances on CPU target tracking
+- Killed a live server under load: full capacity back in **2m33s**, replacement serving at **3m28s**, zero dropped requests
+- Rolling instance refresh for zero-downtime releases, SNS alert on every scaling event
 
 #### [cloudtrail-sentry](https://github.com/yashlad1/cloudtrail-sentry)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![DevSecOps](https://img.shields.io/badge/DevSecOps-0A9EDC?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
 
-Reads CloudTrail logs and flags root usage, failed logins, public S3 buckets, risky
-security group changes and GuardDuty tampering. Analyses IAM policies for wildcards,
-`iam:PassRole` and privilege escalation paths. Every finding carries a severity, the
-affected resource and how to fix it. Makes no AWS API calls and needs no credentials,
-so there is nothing to leak. CI-friendly exit codes.
-
-#### [kubescan](https://github.com/yashlad1/kubescan)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![DevSecOps](https://img.shields.io/badge/DevSecOps-0A9EDC?style=flat-square)
-
-Reads Kubernetes YAML before it ever reaches a cluster and says what is wrong with it.
-Thirteen rules covering privileged containers, host namespace sharing, hostPath mounts,
-containers running as root, missing resource limits, untagged images and secrets sitting
-in plaintext. It never talks to a cluster, so it runs against a manifest in a pull
-request. JSON for machines, a table for humans, an exit code that fails the build.
-124 tests, 96% coverage.
+- Flags root usage, failed logins, public S3 buckets, permissive security groups and GuardDuty tampering in CloudTrail logs
+- Static IAM policy analysis for wildcards, `iam:PassRole` and privilege escalation paths
+- No AWS API calls and no credentials, so it runs safely in untrusted CI. Severity-ranked findings, exit codes that gate a build
 
 #### [authwall-gateway](https://github.com/yashlad1/authwall-gateway)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-FF4438?style=flat-square&logo=redis&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-FF4438?style=flat-square&logo=redis&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
-An API gateway in Go that decides whether a request deserves to reach anything behind it.
-JWT with revocation, TOTP multi-factor that works with Google Authenticator, Argon2
-password hashing, Redis-backed sessions, and a token bucket that makes brute force
-expensive. Each attempt is scored on device fingerprint, IP reputation, location change
-and time of day before it is allowed through. Postgres for users, Prometheus for metrics.
+- API gateway in Go that decides whether a request deserves to reach anything behind it
+- JWT with revocation, TOTP multi-factor, Argon2 hashing, Redis sessions, token-bucket rate limiting
+- Scores each attempt on device fingerprint, IP reputation, location change and time of day
 
 #### [distributed-file-store](https://github.com/yashlad1/distributed-file-store)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat-square&logo=grpc&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![gRPC](https://img.shields.io/badge/gRPC-244C5A?style=flat-square&logo=grpc&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-Fault-tolerant storage in Go. gRPC streaming at 30 to 40 MB/s, consistent hashing over
-150 virtual nodes per physical node, SHA-256 checksums that detect and repair corruption
-on read, and automatic failover when a node dies.
+- Fault-tolerant storage in Go, gRPC streaming at 30 to 40 MB/s
+- Consistent hashing over 150 virtual nodes per machine to keep placement even and limit reshuffling
+- SHA-256 checksums that repair corruption on read, automatic failover when a node dies
+
+#### [monodetr-depth-fusion](https://github.com/yashlad1/monodetr-depth-fusion)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![CUDA](https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)
+
+- Monocular 3D detection: where a car is in 3D space from one camera image, no LiDAR
+- Six fusion designs on identical depth maps gave KITTI moderate AP from 10.50 to 19.92, so the fusion mechanism matters more than the depth
+- Best variant **28.01 / 19.92 / 17.32** against a 21.85 / 15.35 / 12.33 baseline, beating published MonoDETR on hard
+- Trained on Northeastern's remote Tesla GPU cluster
 
 #### [Aedifex](https://github.com/yashlad1/Aedifex)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
-Turns construction contracts and spreadsheets into conclusions an auditor can defend.
-Every reported figure traces back to the exact page it came from. The interesting part
-is the split between AI and arithmetic: language models only interpret text, while 1,900
-lines of ordinary rule code run every calculation, so no financial figure is ever an
-unverifiable guess. 26K lines of Python, an eight stage pipeline, 17 tables, a
-28-endpoint API, 1,175 automated tests.
+- Turns construction contracts and spreadsheets into conclusions an auditor can defend, every figure traced to its source page
+- Language models only read text; 1,900 lines of deterministic rule code run every calculation, so no financial figure is an unverifiable guess
+- Eight-stage pipeline, 17 tables, 28-endpoint API, 1,175 tests, 19 documented architecture decisions
 
-#### MonoDETR + Depth Anything V2 — deep learning final project
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![CUDA](https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)
-
-Monocular 3D object detection: working out where a car is in 3D space from one ordinary
-camera image, no LiDAR. I paired a transformer detector with a depth foundation model and
-asked a narrow question. Does it matter *how* you fuse them, or only how good the depth is?
-
-It matters far more than the depth does. Across six fusion designs the same Depth Anything
-V2 maps produced KITTI moderate AP anywhere from 10.50 to 19.92. The best of them,
-depth-as-attention, reached **28.01 / 19.92 / 17.32** on easy/moderate/hard against a
-21.85 / 15.35 / 12.33 baseline, and beat the published MonoDETR result on hard.
-
-Trained and evaluated on Northeastern's remote Tesla GPU cluster.
-
-#### [pokercpp](https://github.com/yashlad1/pokercpp)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-
-Texas Hold'em on the command line in C++17. A multithreaded bot, MVC separation, and hand
-evaluation that has to be correct every single time or the game is pointless.
+Also here: [kubescan](https://github.com/yashlad1/kubescan) (13 rules for unsafe Kubernetes
+manifests, 96% coverage) and [pokercpp](https://github.com/yashlad1/pokercpp) (C++17 Texas
+Hold'em with a multithreaded bot).
 
 ---
 

@@ -159,6 +159,19 @@ Hold'em with a multithreaded bot).
 
 ---
 
+### Publication
+
+**[Opcode based malware detection using Stacked Recurrent Neural Networks and Convolutional Neural Networks](https://ieeexplore.ieee.org/document/10837097)**
+Arya Gokhale, **Yash Lad**, Akshit Mahaur, Rashmi Rane
+2024 IEEE International Conference on Blockchain and Distributed Systems Security (ICBDS), Pune, India, October 2024
+DOI: [10.1109/ICBDS61829.2024.10837097](https://doi.org/10.1109/ICBDS61829.2024.10837097)
+
+- Detects malware in Windows PE files from opcode sequences, without running the file
+- Stacked architecture pairing a CNN with LSTM and GRU recurrent models, compared across two approaches
+- Evaluated on DikeDataset, an open dataset of malware and benign binaries
+
+---
+
 ### Experience
 
 **Software Engineer Intern**, Axis Bank (Freecharge) · Pune, India · 2023

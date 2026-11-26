@@ -1,10 +1,6 @@
 <p align="center"><img src="assets/header.svg" width="100%" alt="Yash Sumeet Lad: agentic AI on local models, cloud infrastructure underneath. MS CS at Northeastern, December 2026. Boston, open to relocate."/></p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3500&pause=900&color=58A6FF&center=true&vCenter=true&width=700&lines=Agentic+AI+on+local+models;Ollama+%7C+Qwen+3.5+%7C+Ministral+%7C+LangGraph+%7C+RAG;Cloud+and+platform+engineering+%7C+Terraform+%7C+AWS+%7C+Go" alt="Agentic AI on local models. Ollama, Qwen 3.5, Ministral, LangGraph, RAG. Cloud and platform engineering."/>
-</p>
-
-<p align="center">
   <a href="https://www.linkedin.com/in/yash-lad01/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
